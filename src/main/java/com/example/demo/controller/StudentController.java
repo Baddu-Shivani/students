@@ -7,7 +7,6 @@ import com.example.demo.service.StudentService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
@@ -22,7 +21,8 @@ public class StudentController {
 
 
     @PostMapping
-    public StudentDTO create(@RequestBody Student student) {
+    public StudentDTO create(@RequestBody StudentDTO studentDTO) {
+        Student student = StudentMapper.toEntity(studentDTO);
         Student saved = studentService.createStudent(student);
         return StudentMapper.toDTO(saved);
     }
@@ -38,15 +38,15 @@ public class StudentController {
 
     @GetMapping
     public List<StudentDTO> getAll() {
-        return studentService.getAllStudents()
-                .stream()
+        return studentService.getAllStudents().stream()
                 .map(StudentMapper::toDTO)
                 .collect(Collectors.toList());
     }
 
 
     @PutMapping("/{id}")
-    public StudentDTO update(@PathVariable Long id, @RequestBody Student student) {
+    public StudentDTO update(@PathVariable Long id, @RequestBody StudentDTO studentDTO) {
+        Student student = StudentMapper.toEntity(studentDTO);
         Student updated = studentService.updateStudent(id, student);
         return StudentMapper.toDTO(updated);
     }
@@ -59,13 +59,14 @@ public class StudentController {
 
 
     @PostMapping("/{studentId}/courses")
-    public StudentDTO addCourse(@PathVariable Long studentId, @RequestBody List<Long> courseIds) {
+    public StudentDTO addCourses(@PathVariable Long studentId, @RequestBody List<Long> courseIds) {
         Student updated = studentService.addCourseToStudent(studentId, courseIds);
         return StudentMapper.toDTO(updated);
     }
 
+
     @DeleteMapping("/{studentId}/courses")
-    public StudentDTO removeCourse(@PathVariable Long studentId, @RequestBody List<Long> courseIds) {
+    public StudentDTO removeCourses(@PathVariable Long studentId, @RequestBody List<Long> courseIds) {
         Student updated = studentService.removeCourseFromStudent(studentId, courseIds);
         return StudentMapper.toDTO(updated);
     }
