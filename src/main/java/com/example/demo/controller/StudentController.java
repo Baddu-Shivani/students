@@ -21,10 +21,8 @@ public class StudentController {
 
 
     @PostMapping
-    public StudentDTO create(@RequestBody StudentDTO studentDTO) {
-        Student student = StudentMapper.toEntity(studentDTO);
-        Student saved = studentService.createStudent(student);
-        return StudentMapper.toDTO(saved);
+    public Student createStudent(@RequestBody StudentDTO studentDTO) {
+        return studentService.createStudent(studentDTO);
     }
 
 

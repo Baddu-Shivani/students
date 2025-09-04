@@ -1,7 +1,9 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.StudentDTO;
 import com.example.demo.entity.Student;
 import com.example.demo.entity.Course;
+import com.example.demo.mappers.StudentMapper;
 import com.example.demo.repository.StudentRepository;
 import com.example.demo.repository.CourseRepository;
 import org.springframework.stereotype.Service;
@@ -18,7 +20,8 @@ public class StudentService {
         this.courseRepo = courseRepo;
     }
 
-    public Student createStudent(Student student) {
+    public Student createStudent(StudentDTO studentDTO) {
+        Student student = StudentMapper.toEntity(studentDTO);
         return studentRepo.save(student);
     }
 
@@ -45,17 +48,14 @@ public class StudentService {
         Student student = studentRepo.findById(studentId)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
         List<Course> courses = courseRepo.findAllById(courseIds);
-
         student.getCourses().addAll(courses);
         return studentRepo.save(student);
     }
-
 
     public Student removeCourseFromStudent(Long studentId, List<Long> courseIds) {
         Student student = studentRepo.findById(studentId)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
         List<Course> courses = courseRepo.findAllById(courseIds);
-
         student.getCourses().removeAll(courses);
         return studentRepo.save(student);
     }
